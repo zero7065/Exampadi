@@ -2,7 +2,7 @@
 // Deliberately avoids loading Workbox from storage.googleapis.com so offline
 // support works even when that host is blocked.
 
-const VERSION = "exampadi-v2";
+const VERSION = "exampadi-v3";
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
 const IMAGES_CACHE = `${VERSION}-images`;
