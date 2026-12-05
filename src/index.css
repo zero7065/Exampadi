@@ -703,8 +703,19 @@ img, video, canvas, svg { max-width: 100%; }
 .hero-phone { animation: floatSoft 7s ease-in-out infinite; }
 .lp-glass { animation: fadeIn 0.5s ease; }
 .page-content { animation: fadeIn 0.4s ease; }
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(var(--primary-rgb), 0.20), rgba(var(--accent-rgb), 0.16), rgba(var(--primary-rgb), 0.20));
+  background-size: 220% 220%;
+  animation: auroraShift 14s ease infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes auroraShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-phone, .lp-glass, .page-content { animation: none !important; }
+  .hero-phone, .lp-glass, .page-content, .hero-section::before { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ambient-blob, .ambient-spot { animation: none !important; }

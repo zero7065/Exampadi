@@ -167,6 +167,7 @@ export default function HeroCarousel({ user }) {
 
   return (
     <section
+      className="hero-section"
       style={{ position: "relative", minHeight: "88vh", display: "flex", alignItems: "center", overflow: "hidden" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
