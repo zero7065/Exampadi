@@ -11,6 +11,7 @@ import {
   createChessRoom, joinChessRoom, subscribeChessRoom, syncChessMove, finishChessRoom, resignChessRoom, setChessPaused, syncChessClock,
 } from "../lib/games/chessMultiplayer";
 import { createChessResult } from "../lib/games/chessResults";
+import { getOpeningName } from "../lib/games/chessOpenings";
 import { ArrowLeft, Copy, Check, Clock, Flag, Users, Loader2, Share2, Crown, Timer, Pause, Play } from "lucide-react";
 
 const PIECE_GLYPH = {
@@ -56,6 +57,7 @@ export default function ChessRoomPage() {
   const playerTurn = myColor ? game.turn() === myColor : true;
   const gameOver = game.isGameOver() || room?.status === "finished";
   const isPaused = !!room?.paused;
+  const openingName = getOpeningName(game.history());
 
   useEffect(() => {
     if (!normalized) return;
@@ -330,6 +332,11 @@ export default function ChessRoomPage() {
               </div>
             )}
           </div>
+          {openingName && (
+            <div className="text-xs text-text-muted mb-2 text-center">
+              Opening: <strong style={{ color: "var(--primary)" }}>{openingName}</strong>
+            </div>
+          )}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", width: "100%", maxWidth: 520, margin: "0 auto", borderRadius: 12, overflow: "hidden", border: "2px solid var(--border)", boxShadow: "0 12px 40px rgba(0,0,0,0.35)", userSelect: "none" }}>
             {rows.map((r) => cols.map((c, ci) => {
               const square = c + r;

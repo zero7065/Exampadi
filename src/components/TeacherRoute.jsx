@@ -4,6 +4,7 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getUserProfile } from "../lib/userProfile";
 import { isTeacherRole } from "../lib/roles";
+import LoadingScreen from "./LoadingScreen";
 
 export default function TeacherRoute({ children }) {
   const { user, loading } = useAuth();
@@ -22,11 +23,7 @@ export default function TeacherRoute({ children }) {
   const checking = loading || (!!user && profile === undefined);
 
   if (checking) {
-    return (
-      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg)" }}>
-        <div style={{ width: 40, height: 40, border: "3px solid var(--border)", borderTopColor: "var(--primary)", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (!user) return <Navigate to="/auth" replace />;

@@ -15,6 +15,7 @@ import { logActivity } from "../lib/activityLog";
 import { ACTIONS } from "../lib/actions";
 import { onConnectionChange, startConnectionMonitor } from "../lib/connectionHealth";
 import { flushQueue } from "../lib/offlineQueue";
+import LoadingScreen from "../components/LoadingScreen";
 
 const AuthContext = createContext();
 
@@ -404,29 +405,7 @@ export function AuthProvider({ children }) {
   }), [user, loading, profileVersion, isOffline, degraded]);
 
   if (loading) {
-    return (
-      <div style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "var(--bg)",
-        flexDirection: "column",
-        gap: 16,
-      }}>
-        <div style={{
-          width: 36,
-          height: 36,
-          border: "3px solid var(--border)",
-          borderTopColor: "var(--primary)",
-          borderRadius: "50%",
-          animation: "spin 0.8s linear infinite",
-        }} />
-        <p style={{ color: "var(--text-muted)", fontFamily: "system-ui, sans-serif", fontSize: 15 }}>
-          Loading ExamPadi...
-        </p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   return (
