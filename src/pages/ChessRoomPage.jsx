@@ -39,11 +39,11 @@ export default function ChessRoomPage() {
   const [lastMove, setLastMove] = useState(null);
   const [copied, setCopied] = useState(false);
   const [, setNow] = useState(() => Date.now());
+  const [whiteMs, setWhiteMs] = useState(0);
+  const [blackMs, setBlackMs] = useState(0);
   const whiteMsRef = useRef(whiteMs);
   const blackMsRef = useRef(blackMs);
   useEffect(() => { whiteMsRef.current = whiteMs; blackMsRef.current = blackMs; }, [whiteMs, blackMs]);
-  const [whiteMs, setWhiteMs] = useState(0);
-  const [blackMs, setBlackMs] = useState(0);
   const [creating, setCreating] = useState(false);
   const [joinCode, setJoinCode] = useState("");
   const [tc, setTc] = useState("unlimited");
