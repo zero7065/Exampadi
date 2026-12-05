@@ -702,8 +702,9 @@ img, video, canvas, svg { max-width: 100%; }
 @keyframes glowPulse { 0%,100% { box-shadow: 0 0 0 rgba(var(--primary-rgb), 0); } 50% { box-shadow: 0 0 26px rgba(var(--primary-rgb), 0.35); } }
 .hero-phone { animation: floatSoft 7s ease-in-out infinite; }
 .lp-glass { animation: fadeIn 0.5s ease; }
+.page-content { animation: fadeIn 0.4s ease; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-phone, .lp-glass { animation: none !important; }
+  .hero-phone, .lp-glass, .page-content { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ambient-blob, .ambient-spot { animation: none !important; }
