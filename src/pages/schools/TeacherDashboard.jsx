@@ -21,6 +21,7 @@ import { createAssignment } from "../../lib/teacherContent";
 import { generateTeacherLessonPlan } from "../../lib/ai";
 import { getQuestionsFromBank } from "../../data/questions/compat";
 import TeacherTools from "../../components/TeacherTools";
+import TeacherDocStudio from "../../components/TeacherDocStudio";
 import { ensureSchoolCommunity, joinCommunity } from "../../lib/schoolCommunity";
 
 function cellColor(acc) {
@@ -814,7 +815,10 @@ export default function TeacherDashboard() {
       )}
 
       {schoolId && roster.length > 0 && (
-        <TeacherTools schoolId={schoolId} roster={roster} classId={classId} />
+        <>
+          <TeacherTools schoolId={schoolId} roster={roster} classId={classId} />
+          <TeacherDocStudio schoolId={schoolId} classId={classId} studentCount={roster.length} />
+        </>
       )}
 
       {/* Teacher Code Management Section */}
