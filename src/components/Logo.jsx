@@ -47,11 +47,13 @@ export default function Logo({ size = 36, radius = 10 }) {
   if (!logoLoaded) {
     return (
       <span
+        className="app-logo"
         style={{
           width: size, height: size, borderRadius: radius, flexShrink: 0,
           display: "inline-flex", alignItems: "center", justifyContent: "center",
           background: "var(--bg-2)",
           border: "1px solid var(--border)",
+          overflow: "hidden",
         }}
       >
         {fallbackLogo}

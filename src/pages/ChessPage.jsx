@@ -9,7 +9,7 @@ import { useSubscription } from "../hooks/useSubscription";
 import ProGate from "../components/ProGate";
 import ShareButton from "../components/ShareButton";
 import { getBestMove, getOpeningMove, LEVELS } from "../lib/games/chessEngine";
-import { getOpeningName } from "../lib/games/chessOpenings";
+import { getOpeningName, getOpeningTip } from "../lib/games/chessOpenings";
 import { createChessResult } from "../lib/games/chessResults";
 import { ArrowLeft, RotateCcw, Flag, Handshake, Trophy, Zap, Loader2, Crown, Users, Share2 } from "lucide-react";
 
@@ -43,6 +43,7 @@ export default function ChessPage() {
   const gameOver = game.isGameOver();
   const inCheck = game.inCheck();
   const openingName = getOpeningName(history);
+  const openingTip = getOpeningTip(history);
 
   useEffect(() => {
     return () => clearTimeout(aiTimer.current);
@@ -360,6 +361,7 @@ export default function ChessPage() {
             <h3 className="font-black text-xs uppercase tracking-widest text-text-muted mb-2">Game info</h3>
             <div className="text-xs text-text-muted space-y-1">
               <div>Opening: <strong style={{ color: "var(--primary)" }}>{openingName || "—"}</strong></div>
+              {openingTip && <div className="text-[11px] text-text-muted" style={{ lineHeight: 1.5 }}>{openingTip}</div>}
               <div>Turn: <strong style={{ color: "var(--text)" }}>{game.turn() === "w" ? "White" : "Black"}</strong></div>
               <div>Castling: <strong style={{ color: "var(--text)" }}>{game.getCastlingRights() || "—"}</strong></div>
               <div>50-move rule: <strong style={{ color: "var(--text)" }}>{game.getHalfmoveClock?.() ?? "—"}</strong></div>
