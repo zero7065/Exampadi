@@ -280,7 +280,7 @@ export default function ProUpgradeModal({ open, onClose, reason, dismissible }) 
             }}
           >
             {loading ? (
-              <Loader2 size={22} style={{ animation: "spin 0.8s linear infinite" }} />
+              <Loader2 size={22} style={{ animation: 'none' }} />
             ) : (
               <>
                 Activate Pro {billing === "yearly" ? "Yearly" : "Monthly"}
@@ -340,10 +340,6 @@ export default function ProUpgradeModal({ open, onClose, reason, dismissible }) 
           </div>
         </div>
       </div>
-
-      <style>{`
-        @keyframes spin { to { transform: rotate(360deg); } }
-      `}</style>
     </div>
   );
 }

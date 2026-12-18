@@ -177,7 +177,7 @@ export default function AdminMedia() {
         )}
         <div style={{ display: "flex", gap: 8 }}>
           <label style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "10px", borderRadius: 10, background: "var(--primary)", color: "#fff", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>
-            {uploading.heroVideo ? <Loader2 size={14} style={{ animation: "spin 0.8s linear infinite" }} /> : <ImagePlus size={14} />}
+            {uploading.heroVideo ? <Loader2 size={14} style={{ animation: 'none' }} /> : <ImagePlus size={14} />}
             {uploading.heroVideo ? "Uploading…" : "Upload video (≤50MB)"}
             <input type="file" accept="video/mp4,video/webm" disabled={!!uploading.heroVideo} style={{ display: "none" }}
               onChange={(e) => { handleVideoUpload(e.target.files?.[0]); e.target.value = ""; }} />
@@ -218,7 +218,7 @@ export default function AdminMedia() {
                 padding: "10px", borderRadius: 10, background: "var(--primary)", color: "#fff",
                 fontWeight: 700, fontSize: 12, cursor: "pointer",
               }}>
-                {uploading[slot] ? <Loader2 size={14} style={{ animation: "spin 0.8s linear infinite" }} /> : <ImagePlus size={14} />}
+                {uploading[slot] ? <Loader2 size={14} style={{ animation: 'none' }} /> : <ImagePlus size={14} />}
                 {uploading[slot] ? "Uploading…" : "Upload"}
                 <input
                   type="file"

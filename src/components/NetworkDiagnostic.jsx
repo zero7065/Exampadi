@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { clearOldServiceWorker } from "../lib/clearCache";
 import { deepDiagnostic } from "../lib/deepDiagnostic";
+import LoadingScreen from "./LoadingScreen";
 
 export default function NetworkDiagnostic() {
   const [show, setShow] = useState(false);
@@ -79,14 +80,7 @@ export default function NetworkDiagnostic() {
         </p>
 
         {testing && (
-          <div style={{ padding: 16, textAlign: "center" }}>
-            <div style={{
-              width: 28, height: 28, borderRadius: "50%", border: "3px solid var(--border)",
-              borderTopColor: "var(--primary)", animation: "spin 0.8s linear infinite",
-              margin: "0 auto 12px",
-            }} />
-            <p style={{ color: "var(--text-muted)", fontSize: 13 }}>Testing all endpoints...</p>
-          </div>
+          <LoadingScreen label="Testing all endpoints..." />
         )}
 
         {data && (

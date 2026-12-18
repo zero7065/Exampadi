@@ -107,7 +107,7 @@ export default function AvatarPicker({ uid, profile, onClose, onSaved }) {
             display: "flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: saving ? 0.7 : 1,
           }}
         >
-          {saving && <Loader2 size={15} style={{ animation: "spin 0.8s linear infinite" }} />}
+          {saving && <Loader2 size={15} style={{ animation: 'none' }} />}
           {saving ? "Saving…" : "Save avatar"}
         </button>
         <button

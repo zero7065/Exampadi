@@ -9,7 +9,7 @@ import AdminCompliance from "../components/AdminCompliance";
 import AdminTeams from "../components/AdminTeams";
 import AdminContent from "../components/AdminContent";
 const isAdmin = typeof _isAdmin === 'function' ? _isAdmin : () => false;
-import { Shield, Users, Activity, BookOpen, Crown, ArrowLeft, RefreshCw, Search, Zap, CreditCard, ClipboardList, Award, Clock, CheckCircle, XCircle, Eye, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Shield, Users, Activity, BookOpen, Crown, ArrowLeft, RefreshCw, Search, Zap, CreditCard, ClipboardList, Award, Clock, CheckCircle, XCircle, Eye, AlertCircle, CheckCircle2 } from "lucide-react";
 import NetworkDiagnostic from "../components/NetworkDiagnostic";
 import AdminTrainingData from "../components/AdminTrainingData";
 import AdminTeachers from "../components/AdminTeachers";
@@ -22,6 +22,7 @@ import AdminMessages from "../components/AdminMessages";
 import AdminManagement from "../components/AdminManagement";
 import AdminDiagnostics from "../components/AdminDiagnostics";
 import AdminHomepage from "../components/AdminHomepage";
+import LoadingScreen from "../components/LoadingScreen";
 
 const FULL_PRO_FEATURES = {
   notepad: true,
@@ -273,18 +274,11 @@ export default function AdminPage() {
       )
     : usersList;
 
-  if (loading) return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ width: 32, height: 32, borderRadius: "50%", border: "3px solid var(--border)", borderTopColor: "var(--primary)", animation: "spin 0.8s linear infinite" }} />
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-    </div>
-  );
+  if (loading) return <LoadingScreen label="Loading Admin Page..." />;
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)", padding: 24, fontFamily: "'Inter', system-ui, sans-serif", color: "var(--text)" }}>
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-      `}</style>
+      <style>{`@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }`}</style>
       <div style={{ maxWidth: 1400, margin: "0 auto" }}>
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 32 }}>
@@ -299,14 +293,14 @@ export default function AdminPage() {
             </div>
           </div>
           <button onClick={fetchData} style={{ background: "var(--border)", border: "none", color: "var(--text-muted)", padding: "10px 14px", borderRadius: 10, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, fontFamily: "inherit", fontSize: 13 }}>
-            <RefreshCw size={16} className={syncStatus === "syncing" ? "spin" : ""} /> Refresh
+            <RefreshCw size={16} /> Refresh
           </button>
         </div>
 
         {/* Sync Status Banner */}
         {syncStatus !== "idle" && (
           <div style={{ display: "flex", alignItems: "center", gap: 10, background: "var(--bg-2)", border: `1px solid ${syncStatus === "success" ? "rgba(74, 222, 128, 0.4)" : syncStatus === "error" ? "rgba(255, 77, 106, 0.4)" : "var(--border)"}`, borderRadius: 12, padding: "12px 16px", marginBottom: 24 }}>
-            {syncStatus === "syncing" && <Loader2 size={18} color="var(--primary)" style={{ animation: "spin 0.8s linear infinite" }} />}
+            {syncStatus === "syncing" && <LoadingScreen label="Syncing…" />}
             {syncStatus === "success" && <CheckCircle2 size={18} color="#4ADE80" />}
             {syncStatus === "error" && <AlertCircle size={18} color="#FF4D6A" />}
             <div>

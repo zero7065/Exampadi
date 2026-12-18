@@ -25,6 +25,7 @@ import { useToast } from "./components/Toast";
 import GuideFab from "./components/GuideFab";
 import AmbientBackground from "./components/AmbientBackground";
 import ResumeBanner from "./components/ResumeBanner";
+import LoadingScreen from "./components/LoadingScreen";
 
 // Critical path — direct imports (auth shell only; landing is lazy for a lean entry chunk)
 import AuthPage from "./pages/AuthPage";
@@ -99,11 +100,7 @@ const IELTSPage = lazy(() => import("./pages/IELTSPage"));
 const SATPage = lazy(() => import("./pages/SATPage"));
 
 function PageLoader() {
-  return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ width: 32, height: 32, borderRadius: "50%", border: "3px solid var(--border)", borderTopColor: "var(--primary)", animation: "spin 0.8s linear infinite" }} />
-    </div>
-  );
+  return <LoadingScreen label="Loading page..." />;
 }
 
 function AuthAwareRoutes() {

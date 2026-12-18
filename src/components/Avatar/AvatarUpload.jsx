@@ -98,7 +98,7 @@ export default function AvatarUpload({ uid, onDone }) {
           opacity: busy ? 0.6 : 1,
         }}
       >
-        {busy ? <Loader2 size={15} style={{ animation: "spin 0.8s linear infinite" }} /> : <Camera size={15} />}
+        {busy ? <Loader2 size={15} style={{ animation: 'none' }} /> : <Camera size={15} />}
         {busy ? "Uploading…" : "Upload photo"}
       </button>
       <input

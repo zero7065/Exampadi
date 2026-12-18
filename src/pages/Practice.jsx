@@ -219,7 +219,7 @@ export default function Practice() {
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8, transition: "all 0.2s"
             }}
           >
-            {loading ? <Loader2 size={20} style={{ animation: "spin 0.8s linear infinite" }} /> : <><Zap size={20} /> Start Session <ChevronRight size={20} /></>}
+            {loading ? <Loader2 size={20} style={{ animation: 'none' }} /> : <><Zap size={20} /> Start Session <ChevronRight size={20} /></>}
           </button>
         </div>
 
@@ -230,7 +230,6 @@ export default function Practice() {
           Back to Dashboard
         </button>
       </div>
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
