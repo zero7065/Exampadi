@@ -37,6 +37,8 @@ export default function AmbientBackground() {
       <span className="ambient-blob blob-2" />
       <span className="ambient-blob blob-3" />
       <span className="ambient-spot" />
+      <span className="ambient-grid" />
+      <span className="snow-dots" />
     </div>
   );
 }

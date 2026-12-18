@@ -721,6 +721,21 @@ html, body {
   background: radial-gradient(circle, rgb(var(--mood-a) / 0.10), transparent 60%);
   transition: transform 0.35s ease-out;
 }
+.ambient-grid {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgb(var(--mood-a) / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--mood-a) / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 15%, black 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 15%, black 25%, transparent 75%);
+}
+.snow-dots {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.25;
+  animation: snowDrift 18s linear infinite;
+}
+@keyframes snowDrift { 0% { background-position: 0 0; } 100% { background-position: 0 52px; } }
 @keyframes moodDrift1 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(8vw,6vh,0) scale(1.12); } }
 @keyframes moodDrift2 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-9vw,-5vh,0) scale(1.15); } }
 @keyframes moodDrift3 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-6vw,7vh,0) scale(1.1); } }
@@ -748,6 +763,7 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .ambient-blob, .ambient-spot { animation: none !important; }
   .ambient-spot { transition: none !important; }
+  .snow-dots { animation: none !important; }
 }
 .reduce-motion .ambient-blob, .reduce-motion .ambient-spot { animation: none !important; }
 
