@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BarChart3, Users, Activity, CreditCard, TrendingUp, Download, Loader2 } from "lucide-react";
+import { BarChart3, Users, Activity, CreditCard, TrendingUp, Download } from "lucide-react";
 import LoadingScreen from "./LoadingScreen";
 import { collection, getDocs, query, where, limit } from "firebase/firestore";
 import { db } from "../firebaseConfig";

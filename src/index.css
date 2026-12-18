@@ -758,8 +758,72 @@ html, body {
   z-index: 1;
 }
 @keyframes auroraShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* ─── Meteor shower streaks ─── */
+.meteor {
+  position: absolute;
+  width: 3px; height: 140px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), #fff);
+  opacity: 0;
+  animation: meteorFly 9s linear infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.meteor.m1 { top: -6%; left: 78%; }
+.meteor.m2 { top: 12%; left: 92%; }
+.meteor.m3 { top: -4%; left: 55%; }
+.meteor.m4 { top: 26%; left: 98%; }
+@keyframes meteorFly {
+  0%   { transform: translate3d(0, 0, 0) rotate(34deg); opacity: 0; }
+  4%   { opacity: 1; }
+  18%  { opacity: 0.9; }
+  26%  { transform: translate3d(-42vw, 62vh, 0) rotate(34deg); opacity: 0; }
+  100% { transform: translate3d(-42vw, 62vh, 0) rotate(34deg); opacity: 0; }
+}
+
+/* ─── Pulsing star sparkles ─── */
+.star-spark {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: #fff;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  opacity: 0;
+  animation: sparkTwinkle 4s ease-in-out infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.star-spark.s1 { top: 14%; left: 12%; }
+.star-spark.s2 { top: 8%;  left: 46%; }
+.star-spark.s3 { top: 22%; left: 80%; }
+.star-spark.s4 { top: 46%; left: 6%;  }
+.star-spark.s5 { top: 40%; left: 58%; }
+.star-spark.s6 { top: 66%; left: 24%; }
+.star-spark.s7 { top: 74%; left: 66%; }
+@keyframes sparkTwinkle {
+  0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0; }
+  12%  { opacity: 1; }
+  24%  { transform: scale(1) rotate(45deg); opacity: 0.95; }
+  36%  { opacity: 0.15; }
+  50%  { transform: scale(0.7) rotate(90deg); opacity: 0.8; }
+  70%  { opacity: 0.1; }
+  85%  { transform: scale(0.5) rotate(135deg); opacity: 0.5; }
+}
+
+/* Light theme tint for meteors & stars (visibility on light backgrounds) */
+[data-theme="light"] .meteor { background: linear-gradient(to bottom, rgba(183,121,31,0), #B7791F); }
+[data-theme="light"] .meteor.m3 { background: linear-gradient(to bottom, rgba(15,159,122,0), #0F9F7A); }
+[data-theme="light"] .snow-dots { background-image: radial-gradient(circle, rgba(15,159,122,0.85) 1.5px, transparent 1.5px); }
+[data-theme="light"] .star-spark.s2,
+[data-theme="light"] .star-spark.s4,
+[data-theme="light"] .star-spark.s6 { background: #B7791F; }
+[data-theme="light"] .star-spark.s3,
+[data-theme="light"] .star-spark.s7 { background: #0F9F7A; }
+
+/* Reduced motion — hide animated streaks & sparks */
 @media (prefers-reduced-motion: reduce) {
   .hero-phone, .lp-glass, .page-content, .hero-section::before { animation: none !important; }
+  .meteor, .star-spark { animation: none !important; opacity: 0 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ambient-blob, .ambient-spot { animation: none !important; }
@@ -767,6 +831,7 @@ html, body {
   .snow-dots { animation: none !important; }
 }
 .reduce-motion .ambient-blob, .reduce-motion .ambient-spot { animation: none !important; }
+.reduce-motion .meteor, .reduce-motion .star-spark { animation: none !important; opacity: 0 !important; }
 
 /* ─── Seasonal Holiday Mode (Christmas / New Year) ─── */
 /* NOTE: no background/color is forced on <html> here — that caused a flash on first paint.

@@ -1,6 +1,7 @@
 // src/components/AmbientBackground.jsx — app-wide animated mood backdrop.
 // Renders a fixed, non-interactive layer of drifting colour blobs tinted by the
-// current mood, plus a soft spotlight that follows the pointer ("live" feel).
+// current mood, plus a soft spotlight that follows the pointer ("live" feel),
+// a meteor shower that streaks across the screen, and pulsing star sparkles.
 // Animation is disabled automatically under reduced motion (see index.css).
 import { useEffect, useRef } from "react";
 import { useTheme } from "../context/ThemeContext";
@@ -39,6 +40,18 @@ export default function AmbientBackground() {
       <span className="ambient-spot" />
       <span className="ambient-grid" />
       <span className="snow-dots" />
+      {/* Meteor shower streaks */}
+      <span className="meteor m1" aria-hidden="true" />
+      <span className="meteor m2" aria-hidden="true" />
+      <span className="meteor m3" aria-hidden="true" />
+      <span className="meteor m4" aria-hidden="true" />
+      {/* Pulsing star sparkles */}
+      {Array.from({ length: 7 }, (_, i) => (
+        <span
+          key={`spark-${i}`}
+          className={`star-spark s${i + 1}`} aria-hidden="true"
+        />
+      ))}
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useToast } from "./Toast";
 import { loadHomepageContent, saveHomepageContent, DEFAULT_HOMEPAGE, invalidateHomepageCache } from "../lib/homepageContent";
-import { LayoutTemplate, Save, Plus, Trash2, RotateCcw, Eye, EyeOff, ExternalLink } from "lucide-react";
+import { LayoutTemplate, Save, Plus, Trash2, RotateCcw, Eye, EyeOff, ExternalLink, Loader2 } from "lucide-react";
 import LoadingScreen from "./LoadingScreen";
 
 const SCENE_OPTIONS = [

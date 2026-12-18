@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Settings, Key, Shield, AlertTriangle, Save } from "lucide-react";
+import { Settings, Key, Shield, AlertTriangle, Save, Loader2 } from "lucide-react";
 import LoadingScreen from "./LoadingScreen";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
