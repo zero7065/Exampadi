@@ -725,42 +725,45 @@ img, video, canvas, svg { max-width: 100%; }
 .reduce-motion .ambient-blob, .reduce-motion .ambient-spot { animation: none !important; }
 
 /* ─── Seasonal Holiday Mode (Christmas / New Year) ─── */
-.seasonal-mode-christmas {
-  background: linear-gradient(135deg, #EF4444 0%, #FBBF24 35%, #DC2626 100%);
-  color: #fff;
-}
-.seasonal-mode-newyear {
-  background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 35%, #6366F1 100%);
-  color: #fff;
-}
-.seasonal-mode-christmas * { color: inherit !important; }
-.seasonal-mode-newyear * { color: inherit !important; }
+/* NOTE: no background/color is forced on <html> here — that caused a flash on first paint.
+   The festive glow/art is applied by React after mount so pages load cleanly. Child
+   surfaces keep their own seasonal skin so contrast stays readable. */
 .seasonal-mode-christmas .glass-card,
 .seasonal-mode-newyear .glass-card { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.08); color: inherit; }
 .seasonal-mode-christmas .btn-primary,
-.seasonal-mode-newyear .btn-primary { background: #fff; color: #000; }
+.seasonal-mode-newyear .btn-primary { background: #fff; color: #000; box-shadow: 0 0 14px rgba(255,255,255,0.35); }
 .seasonal-mode-christmas .input-field,
 .seasonal-mode-newyear .input-field { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.5); color: #fff; }
 .seasonal-mode-christmas .input-field::placeholder,
 .seasonal-mode-newyear .input-field::placeholder { color: rgba(255,255,255,0.7); }
 
-/* Subtle falling snowflake dots across every page */
+/* Pulsing glowy aurora behind every page (seasonal energy) */
+.seasonal-mode-christmas::before,
+.seasonal-mode-newyear::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.35;
+  background: radial-gradient(60vmax 60vmax at 50% 50%, rgba(255,255,255,0.15) 0%, transparent 55%);
+  animation: seasonalPulse 10s ease-in-out infinite alternate;
+}
+@keyframes seasonalPulse {
+  0% { opacity: 0.30; transform: scale(1); }
+  100% { opacity: 0.55; transform: scale(1.05); }
+}
+
+/* Christmas / New Year corner art + pulsing accent (modern, inspired vibe) */
 .seasonal-mode-christmas::after,
 .seasonal-mode-newyear::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.5;
-  animation: seasonalSnow 16s linear infinite;
+  content: "🎄 🎁 🎅 ❄️ 🔔 🌟";
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10000; pointer-events: none;
+  font-size: 1.12rem; line-height: 1.4; letter-spacing: 8px; opacity: 0.85;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));
+  animation: seasonalCornerBounce 2.5s ease-in-out infinite, seasonalCornerPulse 3s ease-in-out infinite alternate;
 }
-@keyframes seasonalSnow {
-  0% { background-position: 0 0; }
-  100% { background-position: 0 48px; }
-}
+.seasonal-mode-newyear::after { content: "🎆 ✨ 🎇 🎉 🥂 🌠"; }
+@keyframes seasonalCornerBounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
+@keyframes seasonalCornerPulse { 0% { opacity: 0.8; filter: drop-shadow(0 0 8px rgba(255,255,255,0.5)); } 100% { opacity: 1; filter: drop-shadow(0 0 16px rgba(255,255,255,0.9)); } }
+
 @media (prefers-reduced-motion: reduce) {
   .seasonal-mode-christmas::after, .seasonal-mode-newyear::after { animation: none !important; }
 }
