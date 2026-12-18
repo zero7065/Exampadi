@@ -730,12 +730,13 @@ html, body {
 }
 .snow-dots {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px);
-  background-size: 26px 26px;
-  opacity: 0.25;
-  animation: snowDrift 18s linear infinite;
+  background-image: radial-gradient(circle, #fff 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  opacity: 0.55;
+  animation: snowDrift 20s linear infinite, snowTwinkle 3s ease-in-out infinite alternate;
 }
 @keyframes snowDrift { 0% { background-position: 0 0; } 100% { background-position: 0 52px; } }
+@keyframes snowTwinkle { 0% { opacity: 0.35; } 100% { opacity: 0.75; } }
 @keyframes moodDrift1 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(8vw,6vh,0) scale(1.12); } }
 @keyframes moodDrift2 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-9vw,-5vh,0) scale(1.15); } }
 @keyframes moodDrift3 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-6vw,7vh,0) scale(1.1); } }
