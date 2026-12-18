@@ -724,3 +724,44 @@ img, video, canvas, svg { max-width: 100%; }
 }
 .reduce-motion .ambient-blob, .reduce-motion .ambient-spot { animation: none !important; }
 
+/* ─── Seasonal Holiday Mode (Christmas / New Year) ─── */
+.seasonal-mode-christmas {
+  background: linear-gradient(135deg, #EF4444 0%, #FBBF24 35%, #DC2626 100%);
+  color: #fff;
+}
+.seasonal-mode-newyear {
+  background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 35%, #6366F1 100%);
+  color: #fff;
+}
+.seasonal-mode-christmas * { color: inherit !important; }
+.seasonal-mode-newyear * { color: inherit !important; }
+.seasonal-mode-christmas .glass-card,
+.seasonal-mode-newyear .glass-card { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.08); color: inherit; }
+.seasonal-mode-christmas .btn-primary,
+.seasonal-mode-newyear .btn-primary { background: #fff; color: #000; }
+.seasonal-mode-christmas .input-field,
+.seasonal-mode-newyear .input-field { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.5); color: #fff; }
+.seasonal-mode-christmas .input-field::placeholder,
+.seasonal-mode-newyear .input-field::placeholder { color: rgba(255,255,255,0.7); }
+
+/* Subtle falling snowflake dots across every page */
+.seasonal-mode-christmas::after,
+.seasonal-mode-newyear::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.5;
+  animation: seasonalSnow 16s linear infinite;
+}
+@keyframes seasonalSnow {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-mode-christmas::after, .seasonal-mode-newyear::after { animation: none !important; }
+}
+

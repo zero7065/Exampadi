@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useToast } from "../components/Toast";
-import { useSubscription } from "../hooks/useSubscription";
-import ProGate from "../components/ProGate";
 import { generateLearningContent, CONTENT_STYLES } from "../lib/ai";
 import { ArrowLeft, Sparkles, Loader2, Crown } from "lucide-react";
 
@@ -16,7 +14,6 @@ const STRICTNESS = [
 
 export default function LegendModePage() {
   const { toast } = useToast();
-  const { isPro } = useSubscription();
   const [style, setStyle] = useState("riddle");
   const [topic, setTopic] = useState("");
   const [exam, setExam] = useState("JAMB");
@@ -41,15 +38,7 @@ export default function LegendModePage() {
     }
   }
 
-  if (!isPro) {
-    return (
-      <div className="page-content max-w-2xl mx-auto">
-        <Link to="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold mb-4" style={{ color: "var(--text-muted)" }}><ArrowLeft size={16} /> Dashboard</Link>
-        <ProGate feature="Legend Mode"><div style={{ height: 300 }} /></ProGate>
-      </div>
-    );
-  }
-
+  {/* Always render the full Legend Mode UI — available to all users */}
   return (
     <div className="page-content max-w-3xl mx-auto space-y-4">
       <div className="flex items-center gap-2">

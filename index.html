@@ -77,6 +77,15 @@
 </head>
 <body>
   <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+  <script type="module" src="/src/main.jsx">  </script>
+
+  <!-- Holiday seasonal mode (Christmas / New Year) -->
+  <script>
+    if (new Date().getMonth() >= 11) {
+      document.documentElement.classList.add("seasonal-mode-christmas");
+    } else if (new Date().getMonth() === 0) {
+      document.documentElement.classList.add("seasonal-mode-newyear");
+    }
+  </script>
 </body>
 </html>
