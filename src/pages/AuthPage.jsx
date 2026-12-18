@@ -230,11 +230,7 @@ export default function AuthPage() {
 
   async function getUserProfileByUsername(usernameOrEmail) {
     // Look up by email or username in Firestore
-    try {
-      const q = userProfile.findByUsername || null;
-      if (q) return q(usernameOrEmail);
-    } catch { /* ignore */ }
-    return null;
+    return userProfile.findByUsernameOrEmail(usernameOrEmail);
   }
 
   const inputStyle = (field) => ({

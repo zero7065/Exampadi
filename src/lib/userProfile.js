@@ -1,4 +1,7 @@
-import { doc, setDoc, getDoc, updateDoc, serverTimestamp } from "firebase/firestore";
+import {
+  doc, setDoc, getDoc, updateDoc, serverTimestamp,
+  collection, query, where, getDocs,
+} from "firebase/firestore";
 import { db } from "../firebaseConfig";
 
 export async function createUserProfile(uid, data) {
@@ -52,4 +55,18 @@ export async function updateStreak(uid) {
   } else {
     await updateDoc(userDoc, { streak: 1, lastActive: serverTimestamp() }).catch(() => {});
   }
+}
+
+// Look up a user by username OR email in Firestore.
+export async function findByUsernameOrEmail(identifier) {
+  if (!db || !identifier) return null;
+  // Try exact match on username first.
+  const q = query(collection(db, "users"), where("username", "==", identifier));
+  const snap = await getDocs(q).catch(() => null);
+  if (snap && snap.docs.length) return { id: snap.docs[0].id, ...snap.docs[0].data() };
+  // Fall back to email.
+  const q2 = query(collection(db, "users"), where("email", "==", identifier));
+  const snap2 = await getDocs(q2).catch(() => null);
+  if (snap2 && snap2.docs.length) return { id: snap2.docs[0].id, ...snap2.docs[0].data() };
+  return null;
 }
