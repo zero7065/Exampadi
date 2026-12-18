@@ -778,20 +778,5 @@ html, body {
   100% { opacity: 0.55; transform: scale(1.05); }
 }
 
-/* Christmas / New Year corner art + pulsing accent (modern, inspired vibe) */
-.seasonal-mode-christmas::after,
-.seasonal-mode-newyear::after {
-  content: "🎄 🎁 🎅 ❄️ 🔔 🌟";
-  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10000; pointer-events: none;
-  font-size: 1.12rem; line-height: 1.4; letter-spacing: 8px; opacity: 0.85;
-  filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));
-  animation: seasonalCornerBounce 2.5s ease-in-out infinite, seasonalCornerPulse 3s ease-in-out infinite alternate;
-}
-.seasonal-mode-newyear::after { content: "🎆 ✨ 🎇 🎉 🥂 🌠"; }
-@keyframes seasonalCornerBounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
-@keyframes seasonalCornerPulse { 0% { opacity: 0.8; filter: drop-shadow(0 0 8px rgba(255,255,255,0.5)); } 100% { opacity: 1; filter: drop-shadow(0 0 16px rgba(255,255,255,0.9)); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .seasonal-mode-christmas::after, .seasonal-mode-newyear::after { animation: none !important; }
-}
+/* Seasonal corner decorations removed – keeping only aurora and colour themes for a clean realistic look */
 
