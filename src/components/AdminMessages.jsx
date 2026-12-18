@@ -6,6 +6,7 @@ import { useToast } from "./Toast";
 import { collection, query, orderBy, limit, getDocs, doc, updateDoc, addDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { AlertTriangle, Wrench, Megaphone, Loader2, Send, Trash2, Clock, Users } from "lucide-react";
+import LoadingScreen from "./LoadingScreen";
 
 const TYPES = [
   { id: "warning", label: "Warning", icon: AlertTriangle, color: "#FF4D6A" },
@@ -76,7 +77,7 @@ export default function AdminMessages() {
     }
   }
 
-  if (loading) return <div style={{ color: "var(--text-muted)", padding: 24 }}>Loading messages…</div>;
+  if (loading) return <LoadingScreen label="Loading messages…" />;
 
   return (
     <div>

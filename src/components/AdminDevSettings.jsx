@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Settings, Key, Shield, AlertTriangle, Save, Loader2 } from "lucide-react";
+import { Settings, Key, Shield, AlertTriangle, Save } from "lucide-react";
+import LoadingScreen from "./LoadingScreen";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 
@@ -57,7 +58,7 @@ export default function AdminDevSettings() {
   }
 
   if (loading) {
-    return <div style={{ color: "var(--text-muted)", padding: 24 }}>Loading developer settings…</div>;
+    return <LoadingScreen label="Loading developer settings…" />;
   }
 
   return (

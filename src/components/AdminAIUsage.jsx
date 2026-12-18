@@ -7,6 +7,7 @@ import {
 import { collection, getDocs, query, where, limit, orderBy } from "firebase/firestore";
 import { auth, db } from "../firebaseConfig";
 import { apiUrl } from "../lib/apiBase";
+import LoadingScreen from "./LoadingScreen";
 
 const AI_COST_PER_1K_TOKENS = 0.00015; // Groq pricing estimate
 const MONTHLY_BUDGET_USD = 200; // Adjust based on your budget
@@ -196,9 +197,7 @@ export default function AdminAIUsage() {
     }
   }
 
-  if (loading) {
-    return <div style={{ color: "var(--text-muted)", padding: 24, display: "flex", alignItems: "center", gap: 12 }}><Loader2 className="animate-spin" size={20} /> Loading AI usage...</div>;
-  }
+  if (loading) return <LoadingScreen label="Loading AI usage…" />;
 
   if (!data) {
     return <div style={{ color: "var(--text-muted)", padding: 24 }}>Failed to load AI usage.</div>;

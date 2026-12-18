@@ -5,6 +5,7 @@ import { useToast } from "./Toast";
 import { listTeamsForAdmin, deactivateTeam } from "../lib/teams";
 import { batchGiftPro } from "../lib/community";
 import { Users, Ticket, Ban, Gift } from "lucide-react";
+import LoadingScreen from "./LoadingScreen";
 
 export default function AdminTeams() {
   const { user } = useAuth();
@@ -42,7 +43,7 @@ export default function AdminTeams() {
     }
   }
 
-  if (loading) return <div style={{ color: "var(--text-muted)", padding: 24 }}>Loading teams…</div>;
+  if (loading) return <LoadingScreen label="Loading teams…" />;
 
   async function handleGift() {
     const uids = giftIds.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean);

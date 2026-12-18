@@ -12,6 +12,7 @@ import { syncNow } from "../lib/sync";
 import { collection, query, where, getDocs, limit } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { Building2, Users, GraduationCap, BookOpen, RefreshCw, Loader2, MessagesSquare, ShieldCheck, Activity } from "lucide-react";
+import LoadingScreen from "../components/LoadingScreen";
 
 export default function ManagementPage() {
   const { user } = useAuth();
@@ -71,7 +72,7 @@ export default function ManagementPage() {
     }
   }
 
-  if (loading) return <div className="page-content text-center" style={{ color: "var(--text-muted)" }}><Loader2 className="animate-spin mx-auto" /> Loading school…</div>;
+  if (loading) return <LoadingScreen label="Loading school…" />;
 
   if (!effectiveSchoolId) {
     return (

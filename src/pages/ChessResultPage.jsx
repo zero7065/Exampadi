@@ -6,7 +6,8 @@ import { useAuth } from "../context/AuthContext";
 import { getChessResult, likeChessResult } from "../lib/games/chessResults";
 import { logActivity } from "../lib/activityLog";
 import { ACTIONS } from "../lib/actions";
-import { Crown, Trophy, Heart, Share2, ArrowRight, Loader2, Swords, Flame } from "lucide-react";
+import { Crown, Trophy, Heart, Share2, ArrowRight, Swords, Flame } from "lucide-react";
+import LoadingScreen from "../components/LoadingScreen";
 
 const RESULT_LABEL = {
   win: "Won", loss: "Lost", draw: "Drew", checkmate: "Checkmate!",
@@ -50,7 +51,7 @@ export default function ChessResultPage() {
     });
   }
 
-  if (loading) return <div className="page-content text-center" style={{ color: "var(--text-muted)" }}><Loader2 className="animate-spin mx-auto" /> Loading result…</div>;
+  if (loading) return <LoadingScreen label="Loading result…" />;
   if (!result) return (
     <div className="page-content max-w-md mx-auto text-center space-y-3">
       <h1 className="text-xl font-black">Result not found</h1>

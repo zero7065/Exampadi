@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { BarChart3, Users, Activity, CreditCard, TrendingUp, Download, Loader2 } from "lucide-react";
+import LoadingScreen from "./LoadingScreen";
 import { collection, getDocs, query, where, limit } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 
@@ -90,9 +91,7 @@ export default function AdminAnalytics() {
     URL.revokeObjectURL(url);
   }
 
-  if (loading) {
-    return <div style={{ color: "var(--text-muted)", padding: 24 }}><Loader2 className="animate-spin" /> Loading analytics...</div>;
-  }
+  if (loading) return <LoadingScreen label="Loading analytics…" />;
 
   if (!data) {
     return <div style={{ color: "var(--text-muted)", padding: 24 }}>Failed to load analytics.</div>;

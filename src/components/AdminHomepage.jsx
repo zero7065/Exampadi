@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useToast } from "./Toast";
 import { loadHomepageContent, saveHomepageContent, DEFAULT_HOMEPAGE, invalidateHomepageCache } from "../lib/homepageContent";
-import { LayoutTemplate, Save, Plus, Trash2, Loader2, RotateCcw, Eye, EyeOff, ExternalLink } from "lucide-react";
+import { LayoutTemplate, Save, Plus, Trash2, RotateCcw, Eye, EyeOff, ExternalLink } from "lucide-react";
+import LoadingScreen from "./LoadingScreen";
 
 const SCENE_OPTIONS = [
   { id: "study", label: "Study desk (default)" },
@@ -84,7 +85,7 @@ export default function AdminHomepage() {
     toast({ message: "Reset to defaults — click Publish to apply", type: "info" });
   }
 
-  if (loading || !content) return <div style={{ color: "var(--text-muted)", padding: 24 }}><Loader2 className="animate-spin" /> Loading homepage content…</div>;
+  if (loading || !content) return <LoadingScreen label="Loading homepage content…" />;
 
   const slide = content.slides[active] || content.slides[0];
 

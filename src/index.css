@@ -677,6 +677,33 @@ img, video, canvas, svg { max-width: 100%; }
   --bg-primary:#EEF0F6; --bg-secondary:#F7F8FC; --bg-card:#F7F8FC; --bg-elevated:#E4E7F0;
   --bg-rgb:238 240 246; --bg-2-rgb:247 248 252; --bg-3-rgb:247 248 252; --subtle-rgb:228 231 240; }
 
+/* ─── Mood palettes: seasonal (Christmas / New Year) — unique display per mood ─── */
+[data-mood="christmas"] { --mood-a: 239 68 68; --mood-b: 251 191 36;
+  --bg-primary:#0a0000; --bg-secondary:#1a0808; --bg-card:#220a0a; --bg-elevated:#3c0a0a;
+  --bg-rgb:10 0 0; --bg-2-rgb:26 8 8; --bg-3-rgb:34 10 10; --subtle-rgb:60 10 10; }
+[data-mood="newyear"] { --mood-a: 30 64 175; --mood-b: 59 130 246;
+  --bg-primary:#00000a; --bg-secondary:#08081a; --bg-card:#0a0a22; --bg-elevated:#0a0a3c;
+  --bg-rgb:0 0 10; --bg-2-rgb:8 8 26; --bg-3-rgb:10 10 34; --subtle-rgb:10 10 60; }
+
+[data-theme="light"][data-mood="christmas"] { --mood-a: 220 38 38; --mood-b: 245 158 11;
+  --bg-primary:#FEE2E2; --bg-secondary:#FEF3C7; --bg-card:#FEF3C7; --bg-elevated:#FCD545;
+  --bg-rgb:254 226 226; --bg-2-rgb:254 243 199; --bg-3-rgb:254 243 199; --subtle-rgb:251 213 69; }
+[data-theme="light"][data-mood="newyear"] { --mood-a: 59 130 246; --mood-b: 147 51 234;
+  --bg-primary:#E0E7FF; --bg-secondary:#F5F3FF; --bg-card:#F5F3FF; --bg-elevated:#DDD6FE;
+  --bg-rgb:224 231 255; --bg-2-rgb:245 243 255; --bg-3-rgb:245 243 255; --subtle-rgb:221 214 254; }
+
+/* Unique transition effect when switching mood/theme */
+html, body {
+  transition: background 0.7s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
+}
+
+/* Per-theme entrance keyframes (each mood gets its own transition signature) */
+@keyframes themeRiseDark { 0% { opacity: 0; transform: translateY(14px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes themeRiseLight { 0% { opacity: 0; transform: translateY(-12px) scale(1.02); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+[data-theme="dark"] .page-content { animation: themeRiseDark 0.55s ease forwards; }
+[data-theme="light"] .page-content { animation: themeRiseLight 0.55s ease forwards; }
+
+
 /* ─── Ambient animated background (mood-tinted, sits behind content) ─── */
 .ambient-bg {
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;

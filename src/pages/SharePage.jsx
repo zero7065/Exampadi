@@ -7,7 +7,8 @@ import { useAuth } from "../context/AuthContext";
 import {
   getSharedItem, captureFriendRefFromUrl, redeemFriendRef,
 } from "../lib/friendShare";
-import { Sparkles, MessageCircle, Loader2, ArrowRight, Lightbulb, Crown } from "lucide-react";
+import { Sparkles, MessageCircle, ArrowRight, Lightbulb, Crown } from "lucide-react";
+import LoadingScreen from "../components/LoadingScreen";
 
 const TYPE_META = {
   question: { icon: "📝", label: "Question challenge" },
@@ -38,7 +39,7 @@ export default function SharePage() {
     }
   }, [item, user]);
 
-  if (loading) return <div className="page-content text-center" style={{ color: "var(--text-muted)" }}><Loader2 className="animate-spin mx-auto" /> Loading…</div>;
+  if (loading) return <LoadingScreen label="Loading…" />;
   if (!item) return (
     <div className="page-content max-w-md mx-auto text-center space-y-3">
       <h1 className="text-xl font-black">Link not found</h1>

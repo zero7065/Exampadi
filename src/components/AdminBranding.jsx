@@ -2,6 +2,7 @@
 // contact details, background image, and reset admin login.
 import { useState, useEffect } from "react";
 import { Image, Mail, Phone, Send, User, Loader2, Save, AlertTriangle } from "lucide-react";
+import LoadingScreen from "./LoadingScreen";
 import { loadBranding, saveBranding, BACKGROUND_PRESETS } from "../lib/branding";
 import { auth, sendPasswordResetEmail } from "../firebaseConfig";
 import { useToast } from "./Toast";
@@ -43,7 +44,7 @@ export default function AdminBranding() {
     }
   }
 
-  if (loading) return <div style={{ color: "var(--text-muted)", padding: 24 }}>Loading branding…</div>;
+  if (loading) return <LoadingScreen label="Loading branding…" />;
 
   return (
     <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
