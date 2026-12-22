@@ -56,11 +56,6 @@
 
   <!-- Pre-paint theme (prevents light-to-dark flash) -->
   <script>
-    const CLASSS = "seasonal-mode-christmas seasonal-mode-newyear";
-    if (!document.documentElement.classList.contains(CLASSS)) {
-      document.documentElement.classList.add("seasonal-mode-christmas");
-      document.documentElement.classList.add("seasonal-mode-newyear");
-    }
     try {
       var t = localStorage.getItem("ep-theme") || "dark";
       document.documentElement.setAttribute("data-theme", t);
