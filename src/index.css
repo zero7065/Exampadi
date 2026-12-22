@@ -862,3 +862,94 @@ html, body {
 
 /* Seasonal corner decorations removed – keeping only aurora and colour themes for a clean realistic look */
 
+/* ─── ExamPadi Logo animations (future-facing brand mark) ─── */
+@keyframes logoEnter {
+  0% {
+    transform: scale(0.35) rotate(-10deg);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(var(--primary-rgb, 46, 230, 168), 0);
+  }
+  45% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+    box-shadow: 0 0 24px rgba(var(--primary-rgb, 46, 230, 168), 0.45);
+  }
+  70% {
+    transform: scale(0.96) rotate(-1deg);
+    box-shadow: 0 0 14px rgba(var(--primary-rgb, 46, 230, 168), 0.3);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    box-shadow: 0 0 20px rgba(var(--primary-rgb, 46, 230, 168), 0.35);
+  }
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    box-shadow: 0 0 20px rgba(var(--primary-rgb, 46, 230, 168), 0.3);
+  }
+  35% {
+    transform: scale(1.06) rotate(1deg);
+    box-shadow: 0 0 34px rgba(var(--primary-rgb, 46, 230, 168), 0.55);
+  }
+  65% {
+    transform: scale(0.98) rotate(-1deg);
+    box-shadow: 0 0 12px rgba(var(--primary-rgb, 46, 230, 168), 0.2);
+  }
+}
+
+@keyframes logoExcited {
+  0% { transform: scale(1) rotate(0deg); }
+  18% { transform: scale(1.18) rotate(7deg); }
+  32% { transform: scale(0.92) rotate(-6deg); }
+  48% { transform: scale(1.12) rotate(4deg); }
+  62% { transform: scale(0.96) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes logoShimmer {
+  0% { transform: translateX(-120%) translateY(-120%); opacity: 0; }
+  40% { transform: translateX(0) translateY(0); opacity: 0.7; }
+  100% { transform: translateX(120%) translateY(120%); opacity: 0; }
+}
+
+.logo-container {
+  will-change: transform, box-shadow, opacity;
+}
+.logo-svg {
+  display: block;
+}
+.logo-svg-group {
+  transform-origin: 256 256;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.logo-e {
+  transform-origin: 256 256;
+  will-change: transform;
+}
+.logo-ripple circle {
+  transform-origin: 392 130;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-container,
+  .logo-svg,
+  .logo-svg-group,
+  .logo-e,
+  .logo-shimmer,
+  .logo-glow-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+  .logo-container {
+    transform: none !important;
+  }
+}
+.reduce-motion .logo-container,
+.reduce-motion .logo-shimmer,
+.reduce-motion .logo-glow-ring {
+  animation: none !important;
+  transition: none !important;
+}
+
