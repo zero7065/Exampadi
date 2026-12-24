@@ -118,15 +118,11 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(560px 460px at 86% -8%, rgb(var(--mood-a) / 0.13), transparent 70%),
-    radial-gradient(520px 460px at 4% 106%, rgb(var(--mood-b) / 0.11), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
+  background: transparent;
   color: var(--text);
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  transition: background 0.7s ease, color 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 ::-webkit-scrollbar {
@@ -707,125 +703,111 @@ html, body {
 /* ─── Ambient animated background (mood-tinted, sits behind content) ─── */
 .ambient-bg {
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: transparent;
+}
+/* ensure html paints behind ambient */
+html {
+  background: transparent !important;
 }
 .ambient-blob {
-  position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%;
-  filter: blur(72px); opacity: 0.5; will-change: transform;
+  position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
+  filter: blur(80px); opacity: 0.45; will-change: transform;
 }
-.blob-1 { top: -18%; left: -12%; background: radial-gradient(circle, rgb(var(--mood-a) / 0.55), transparent 65%); animation: moodDrift1 30s ease-in-out infinite; }
-.blob-2 { bottom: -22%; right: -14%; background: radial-gradient(circle, rgb(var(--mood-b) / 0.5), transparent 65%); animation: moodDrift2 38s ease-in-out infinite; }
-.blob-3 { top: 26%; right: 12%; background: radial-gradient(circle, rgb(var(--mood-a) / 0.32), transparent 65%); animation: moodDrift3 46s ease-in-out infinite; }
+.blob-1 { top: -25%; left: -20%; background: radial-gradient(circle, rgb(var(--mood-a) / 0.5), transparent 60%); animation: moodDrift1 24s ease-in-out infinite; }
+.blob-2 { bottom: -30%; right: -20%; background: radial-gradient(circle, rgb(var(--mood-b) / 0.45), transparent 60%); animation: moodDrift2 30s ease-in-out infinite; }
+.blob-3 { top: 30%; right: 10%; background: radial-gradient(circle, rgb(var(--mood-a) / 0.35), transparent 60%); animation: moodDrift3 36s ease-in-out infinite; }
 .ambient-spot {
-  position: absolute; left: 0; top: 0; width: 60vmax; height: 60vmax; border-radius: 50%;
-  transform: translate(calc(var(--mx, 50vw) - 30vmax), calc(var(--my, 42vh) - 30vmax));
-  background: radial-gradient(circle, rgb(var(--mood-a) / 0.10), transparent 60%);
+  position: absolute; left: 0; top: 0; width: 70vmax; height: 70vmax; border-radius: 50%;
+  transform: translate(calc(var(--mx, 50vw) - 35vmax), calc(var(--my, 50vh) - 35vmax));
+  background: radial-gradient(circle, rgb(var(--mood-a) / 0.15), transparent 55%);
   transition: transform 0.35s ease-out;
 }
+/* Pulse grid — clearly visible crosshatch */
 .ambient-grid {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: linear-gradient(rgb(var(--mood-a) / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--mood-a) / 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 90% 85% at 50% 15%, black 25%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 15%, black 25%, transparent 75%);
+  background-image: linear-gradient(rgb(var(--mood-a) / 0.12) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--mood-a) / 0.12) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.9;
 }
+/* Snow/dust dots — visible */
 .snow-dots {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: radial-gradient(circle, #fff 1.5px, transparent 1.5px);
-  background-size: 16px 16px;
-  opacity: 0.55;
-  animation: snowDrift 20s linear infinite, snowTwinkle 3s ease-in-out infinite alternate;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.6;
+  animation: snowDrift 16s linear infinite, snowTwinkle 2.5s ease-in-out infinite alternate;
 }
-@keyframes snowDrift { 0% { background-position: 0 0; } 100% { background-position: 0 52px; } }
-@keyframes snowTwinkle { 0% { opacity: 0.35; } 100% { opacity: 0.75; } }
-@keyframes moodDrift1 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(8vw,6vh,0) scale(1.12); } }
-@keyframes moodDrift2 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-9vw,-5vh,0) scale(1.15); } }
-@keyframes moodDrift3 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-6vw,7vh,0) scale(1.1); } }
-@keyframes lastMoveGlow { 0%,100% { background-color: rgba(255,235,59,0.25); } 50% { background-color: rgba(255,235,59,0.65); } }
-@keyframes floatSoft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes glowPulse { 0%,100% { box-shadow: 0 0 0 rgba(var(--primary-rgb), 0); } 50% { box-shadow: 0 0 26px rgba(var(--primary-rgb), 0.35); } }
-.hero-phone { animation: floatSoft 7s ease-in-out infinite; }
-.lp-glass { animation: fadeIn 0.5s ease; }
-.page-content { animation: fadeIn 0.4s ease; }
-.app-logo svg { width: 100%; height: 100%; display: block; }
-.hero-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, rgba(var(--primary-rgb), 0.20), rgba(var(--accent-rgb), 0.16), rgba(var(--primary-rgb), 0.20));
-  background-size: 220% 220%;
-  animation: auroraShift 14s ease infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-@keyframes auroraShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes snowDrift { 0% { background-position: 0 0; } 100% { background-position: 0 40px; } }
+@keyframes snowTwinkle { 0% { opacity: 0.4; } 100% { opacity: 0.8; } }
+@keyframes moodDrift1 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(10vw,8vh,0) scale(1.15); } }
+@keyframes moodDrift2 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-12vw,-7vh,0) scale(1.2); } }
+@keyframes moodDrift3 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-8vw,9vh,0) scale(1.12); } }
 
-/* ─── Meteor shower streaks ─── */
+/* Meteor shower — bright, visible streaks */
 .meteor {
   position: absolute;
-  width: 3px; height: 140px;
-  border-radius: 3px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0), #fff);
+  width: 2px; height: 120px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, #fff);
   opacity: 0;
-  animation: meteorFly 9s linear infinite;
+  animation: meteorFly 10s linear infinite;
   will-change: transform, opacity;
   pointer-events: none;
 }
-.meteor.m1 { top: -6%; left: 78%; }
-.meteor.m2 { top: 12%; left: 92%; }
-.meteor.m3 { top: -4%; left: 55%; }
-.meteor.m4 { top: 26%; left: 98%; }
 @keyframes meteorFly {
   0%   { transform: translate3d(0, 0, 0) rotate(34deg); opacity: 0; }
-  4%   { opacity: 1; }
-  18%  { opacity: 0.9; }
-  26%  { transform: translate3d(-42vw, 62vh, 0) rotate(34deg); opacity: 0; }
-  100% { transform: translate3d(-42vw, 62vh, 0) rotate(34deg); opacity: 0; }
+  4%   { opacity: 0.9; }
+  18%  { opacity: 0.95; }
+  26%  { transform: translate3d(-45vw, 70vh, 0) rotate(34deg); opacity: 0; }
+  100% { transform: translate3d(-45vw, 70vh, 0) rotate(34deg); opacity: 0; }
 }
 
-/* ─── Pulsing star sparkles ─── */
+/* Pulsing star sparkles — big, bright, clearly visible across screen */
 .star-spark {
   position: absolute;
-  width: 12px; height: 12px;
+  width: 10px; height: 10px;
   background: #fff;
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
   opacity: 0;
   animation: sparkTwinkle 4s ease-in-out infinite;
   will-change: transform, opacity;
   pointer-events: none;
+  box-shadow: 0 0 8px rgba(255,255,255,0.8);
 }
-.star-spark.s1 { top: 14%; left: 12%; }
-.star-spark.s2 { top: 8%;  left: 46%; }
-.star-spark.s3 { top: 22%; left: 80%; }
-.star-spark.s4 { top: 46%; left: 6%;  }
-.star-spark.s5 { top: 40%; left: 58%; }
-.star-spark.s6 { top: 66%; left: 24%; }
-.star-spark.s7 { top: 74%; left: 66%; }
 @keyframes sparkTwinkle {
-  0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0; }
-  12%  { opacity: 1; }
-  24%  { transform: scale(1) rotate(45deg); opacity: 0.95; }
-  36%  { opacity: 0.15; }
-  50%  { transform: scale(0.7) rotate(90deg); opacity: 0.8; }
+  0%, 100% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  25%  { transform: scale(1.2) rotate(45deg); opacity: 0.95; }
+  40%  { opacity: 0.2; }
+  55%  { transform: scale(0.8) rotate(90deg); opacity: 0.9; }
   70%  { opacity: 0.1; }
-  85%  { transform: scale(0.5) rotate(135deg); opacity: 0.5; }
+  85%  { transform: scale(0.6) rotate(135deg); opacity: 0.6; }
 }
 
-/* Light theme tint for meteors & stars (visibility on light backgrounds) */
-[data-theme="light"] .meteor { background: linear-gradient(to bottom, rgba(183,121,31,0), #B7791F); }
-[data-theme="light"] .meteor.m3 { background: linear-gradient(to bottom, rgba(15,159,122,0), #0F9F7A); }
-[data-theme="light"] .snow-dots { background-image: radial-gradient(circle, rgba(15,159,122,0.85) 1.5px, transparent 1.5px); }
+/* Light theme visibility */
+[data-theme="light"] .meteor { background: linear-gradient(to bottom, transparent, #B7791F); }
+[data-theme="light"] .meteor.m3 { background: linear-gradient(to bottom, transparent, #0F9F7A); }
+[data-theme="light"] .snow-dots { background-image: radial-gradient(circle, rgba(15,159,122,0.9) 1px, transparent 1px); }
 [data-theme="light"] .star-spark.s2,
 [data-theme="light"] .star-spark.s4,
 [data-theme="light"] .star-spark.s6 { background: #B7791F; }
 [data-theme="light"] .star-spark.s3,
-[data-theme="light"] .star-spark.s7 { background: #0F9F7A; }
+[data-theme="light"] .star-spark.s7,
+[data-theme="light"] .star-spark.s8,
+[data-theme="light"] .star-spark.s9 { background: #0F9F7A; }
+
+/* Landing page sections semi-transparent so ambient shows through */
+.lp-section {
+  background: transparent !important;
+}
+.lp-glass {
+  background: rgb(var(--bg-2-rgb) / 0.82) !important;
+  backdrop-filter: blur(16px) saturate(1.3);
+}
 
 /* Reduced motion — hide animated streaks & sparks */
 @media (prefers-reduced-motion: reduce) {
-  .hero-phone, .lp-glass, .page-content, .hero-section::before { animation: none !important; }
   .meteor, .star-spark { animation: none !important; opacity: 0 !important; }
-}
-@media (prefers-reduced-motion: reduce) {
   .ambient-blob, .ambient-spot { animation: none !important; }
   .ambient-spot { transition: none !important; }
   .snow-dots { animation: none !important; }
