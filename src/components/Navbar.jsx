@@ -141,18 +141,50 @@ const Navbar = () => {
   const moreItems = moreSections.flatMap((s) => s.items);
   const isMoreActive = user && moreItems.some(i => location.pathname === i.path);
 
-  // Guest mobile top bar (rendered even when logged out)
+  // Guest navbar (rendered even when logged out) — mobile top bar + desktop bar.
   if (!user) {
     return (
-      <nav className="md:hidden fixed top-0 left-0 right-0 p-4 flex items-center justify-between z-50 bg-bg/80 backdrop-blur-md border-b border-border">
-        <Link to="/" className="flex items-center gap-3">
-          <Logo size={32} radius={9} />
-          <span className="font-black text-text">ExamPadi</span>
-        </Link>
-        <button onClick={toggle} aria-label="Toggle theme" className="p-2 text-text-muted hover:text-primary transition-colors">
-          {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-        </button>
-      </nav>
+      <>
+        {/* Desktop guest navbar */}
+        <nav className="hidden md:flex fixed top-0 left-0 right-0 h-16 bg-bg/85 backdrop-blur-md border-b border-border z-50 items-center justify-between px-6">
+          <Link to="/" className="flex items-center gap-3">
+            <Logo size={28} radius={8} />
+            <span className="font-black text-text">ExamPadi</span>
+          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              to="/demo"
+              className="text-sm font-medium text-text-muted hover:text-primary transition-colors"
+            >
+              Try Demo
+            </Link>
+            <Link
+              to="/auth"
+              className="px-4 py-2 bg-primary text-black rounded-xl font-bold hover:bg-primary/90 transition-colors"
+            >
+              Sign in
+            </Link>
+          </div>
+          <button
+            onClick={toggle}
+            aria-label="Toggle theme"
+            className="p-2 hover:bg-subtle rounded-lg text-text-muted hover:text-primary transition-colors"
+          >
+            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+        </nav>
+
+        {/* Mobile guest top bar */}
+        <nav className="md:hidden fixed top-0 left-0 right-0 p-4 flex items-center justify-between z-50 bg-bg/80 backdrop-blur-md border-b border-border">
+          <Link to="/" className="flex items-center gap-3">
+            <Logo size={32} radius={9} />
+            <span className="font-black text-text">ExamPadi</span>
+          </Link>
+          <button onClick={toggle} aria-label="Toggle theme" className="p-2 text-text-muted hover:text-primary transition-colors">
+            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+        </nav>
+      </>
     );
   }
 

@@ -5,7 +5,7 @@ export default function LandingStyles() {
     <style>{`
       .landing-page {
         font-family: 'Inter', system-ui, sans-serif;
-        background: var(--bg);
+        background: transparent;
         color: var(--text);
         overflow-x: hidden;
         scroll-behavior: smooth;
